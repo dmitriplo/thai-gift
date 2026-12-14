@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202923">
+  <meta name="description" content="Подарочные сертификаты на тайский массаж. Подарите отдых, заботу и восстановление.">
+  <title>Подарочные сертификаты | Thai Massage</title>
+  <style>
+    :root{
+      --ink:#202923;--muted:#68736b;--cream:#f6f3ec;--paper:#fffefa;
+      --gold:#b68b58;--gold-light:#e9d9c2;--line:#e7e2d8;--green:#31483b;
+      --radius:22px;--shadow:0 18px 55px rgba(32,41,35,.10)
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    .topbar{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:.09em;font-size:13px}
+    .brand-mark{width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:20px}
+    .top-link{font-size:13px;color:var(--muted)}
+    .top-cta{border:1px solid var(--line);padding:10px 17px;border-radius:999px;font-size:13px;font-weight:650;background:var(--paper)}
+    .hero{position:relative;overflow:hidden;border-radius:30px;min-height:520px;background:
+      linear-gradient(90deg,rgba(22,34,27,.88) 0%,rgba(22,34,27,.67) 48%,rgba(22,34,27,.12) 100%),
+      url("https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1800&q=85") center/cover;
+      display:flex;align-items:center;color:#fff;box-shadow:var(--shadow)}
+    .hero-content{max-width:590px;padding:72px 7%}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.18em;font-size:10px;font-weight:700;color:#e6cda9}
+    .eyebrow:before{content:"";width:28px;height:1px;background:var(--gold)}
+    h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(42px,6vw,70px);line-height:1.02;font-weight:400;letter-spacing:-.035em;margin:22px 0}
+    .hero p{font-size:16px;color:rgba(255,255,255,.82);max-width:420px;margin:0 0 30px}
+    .btn{border:0;border-radius:999px;padding:15px 24px;background:var(--gold);color:#fff;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:.2s}
+    .btn:hover{background:#a77b49;transform:translateY(-1px)}
+    .btn-dark{background:var(--ink)}.btn-dark:hover{background:#34463a}
+    .trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;color:rgba(255,255,255,.76);font-size:12px}
+    .trust span:before{content:"✓";color:#e6cda9;margin-right:8px}
+    .section{padding:82px 0}
+    .section-head{text-align:center;max-width:620px;margin:0 auto 38px}
+    .kicker{text-transform:uppercase;letter-spacing:.18em;font-size:10px;font-weight:750;color:var(--gold)}
+    h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(32px,4vw,46px);line-height:1.1;margin:12px 0}
+    .section-head p{color:var(--muted);margin:12px 0 0}
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .gift-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:25px 20px;min-height:215px;display:flex;flex-direction:column;position:relative;transition:.2s;cursor:pointer;text-align:left;color:var(--ink)}
+    .gift-card:hover,.gift-card.selected{border-color:var(--gold);box-shadow:0 12px 32px rgba(32,41,35,.08);transform:translateY(-3px)}
+    .gift-card.selected:after{content:"✓";position:absolute;right:17px;top:17px;background:var(--gold);color:white;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px}
+    .gift-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+    .price{font-family:Georgia,serif;font-size:34px;margin:19px 0 7px}
+    .gift-desc{font-size:12px;color:var(--muted);margin-top:auto}
+    .popular{position:absolute;top:-10px;left:20px;background:var(--green);color:white;border-radius:999px;padding:4px 10px;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+    .custom-row{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px auto 0;color:var(--muted);font-size:13px}
+    .custom-row input{width:135px;border:1px solid var(--line);background:var(--paper);padding:11px 13px;border-radius:12px;color:var(--ink);outline:none}
+    .custom-row input:focus,.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(182,139,88,.12)}
+    .how{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+    .step{padding:26px 24px;border-top:1px solid var(--gold-light)}
+    .step-num{font-family:Georgia,serif;color:var(--gold);font-size:34px}
+    .step h3{font-size:16px;margin:12px 0 7px}
+    .step p{font-size:13px;color:var(--muted);margin:0}
+    .preview{background:#e9e3d7;border-radius:28px;padding:42px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:35px}
+    .preview-copy p{color:var(--muted);max-width:420px}
+    .voucher{min-height:250px;border-radius:18px;padding:26px;background:linear-gradient(135deg,#26372d,#17231c);color:#fff;box-shadow:0 20px 45px rgba(25,35,28,.22);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+    .voucher:after{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(230,205,169,.28);border-radius:50%;right:-50px;top:-55px;box-shadow:0 0 0 18px rgba(230,205,169,.04),0 0 0 38px rgba(230,205,169,.03)}
+    .voucher-brand{font-size:10px;letter-spacing:.2em;color:#e6cda9}
+    .voucher-title{font-family:Georgia,serif;font-size:35px;line-height:1.05;max-width:250px}
+    .voucher-bottom{display:flex;justify-content:space-between;align-items:end;font-size:11px;color:rgba(255,255,255,.7)}
+    .voucher-value{font-family:Georgia,serif;font-size:22px;color:white}
+    .order{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:34px;box-shadow:var(--shadow);max-width:760px;margin:auto}
+    .order-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .field label{display:block;font-size:12px;font-weight:650;margin:0 0 7px}
+    .field input{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:#fff;outline:none}
+    .delivery{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+    .delivery label{border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-size:12px;cursor:pointer}
+    .delivery input{accent-color:var(--gold)}
+    .summary{display:flex;justify-content:space-between;align-items:center;background:var(--cream);padding:16px 18px;border-radius:14px;margin:20px 0}
+    .summary strong{font-family:Georgia,serif;font-size:25px}
+    .order .btn{width:100%}
+    .fine{font-size:10px;color:var(--muted);text-align:center;margin:12px 0 0}
+    .footer{padding:28px 0 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:12px}
+    .notice{font-size:12px;color:#8a5b2c;background:#fbf1e4;padding:12px 15px;border-radius:12px;margin-top:15px;display:none}
+    @media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}.hero{min-height:490px;background-position:58% center}.preview{grid-template-columns:1fr;padding:28px}.how{gap:12px}}
+    @media(max-width:560px){.wrap{width:min(100% - 26px,1120px)}.topbar{height:64px}.top-link{display:none}.hero{min-height:540px;border-radius:22px;background-position:60% center}.hero-content{padding:48px 25px}.hero p{font-size:14px}.section{padding:62px 0}.cards{gap:9px}.gift-card{padding:19px 15px;min-height:190px}.price{font-size:29px}.how{grid-template-columns:1fr;gap:4px}.step{padding:18px 4px}.order{padding:23px 17px}.order-grid{grid-template-columns:1fr}.footer{flex-direction:column}.custom-row{flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#" aria-label="На главную"><span class="brand-mark">S</span><span>THAI MASSAGE</span></a>
+    <a class="top-link" href="#how">Как это работает</a>
+    <a class="top-cta" href="#certificates">Выбрать сертификат ↗</a>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">Подарок с заботой</span>
+        <h1>Подарите время для себя</h1>
+        <p>Подарочный сертификат на тайский массаж — возможность остановиться, расслабиться и восстановить силы.</p>
+        <a class="btn" href="#certificates">Выбрать сертификат <span>→</span></a>
+        <div class="trust"><span>Электронный формат</span><span>Удобно подарить</span><span>Быстрое оформление</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="certificates">
+      <div class="section-head">
+        <span class="kicker">Выберите подарок</span>
+        <h2>Сертификат для особенного момента</h2>
+        <p>Выберите сумму сертификата. Получатель сможет использовать его для оплаты услуг салона согласно вашим условиям.</p>
+      </div>
+      <div class="cards" id="cards">
+        <button class="gift-card" data-amount="500" type="button"><span class="gift-label">Небольшой знак внимания</span><span class="price">500 <small>MDL</small></span><span class="gift-desc">Подарок без особого повода</span></button>
+        <button class="gift-card selected" data-amount="1000" type="button"><span class="popular">Популярный выбор</span><span class="gift-label">Время для отдыха</span><span class="price">1 000 <small>MDL</small></span><span class="gift-desc">Для приятной перезагрузки</span></button>
+        <button class="gift-card" data-amount="1500" type="button"><span class="gift-label">Больше заботы</span><span class="price">1 500 <small>MDL</small></span><span class="gift-desc">Особенный подарок близкому</span></button>
+        <button class="gift-card" data-amount="2000" type="button"><span class="gift-label">Полное расслабление</span><span class="price">2 000 <small>MDL</small></span><span class="gift-desc">Подарок, который запомнится</span></button>
+      </div>
+      <div class="custom-row"><span>Или укажите свою сумму:</span><input id="customAmount" type="number" min="100" max="10000" step="50" placeholder="MDL" inputmode="numeric"></div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="section-head">
+        <span class="kicker">Всего три шага</span>
+        <h2>Подарить проще, чем кажется</h2>
+      </div>
+      <div class="how">
+        <article class="step"><div class="step-num">01</div><h3>Выберите сумму</h3><p>Определите номинал сертификата — можно выбрать готовый вариант или указать свою сумму.</p></article>
+        <article class="step"><div class="step-num">02</div><h3>Оформите заказ</h3><p>Оставьте имя и контакт, выберите электронный или печатный формат.</p></article>
+        <article class="step"><div class="step-num">03</div><h3>Подарите впечатления</h3><p>После подтверждения оплаты сертификат можно отправить получателю или вручить лично.</p></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="preview">
+        <div class="preview-copy"><span class="kicker">Эстетика подарка</span><h2>Красивый жест внимания</h2><p>Лаконичный сертификат, который приятно дарить. Электронную версию удобно отправить в мессенджере, а печатную — вручить лично.</p><a class="btn btn-dark" href="#order">Оформить сертификат →</a></div>
+        <div class="voucher"><div class="voucher-brand">THAI MASSAGE · GIFT CARD</div><div class="voucher-title">Подарите<br>моменты<br>гармонии</div><div class="voucher-bottom"><span>Подарочный сертификат</span><span class="voucher-value" id="voucherValue">1 000 MDL</span></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="order">
+      <div class="section-head"><span class="kicker">Оформление заказа</span><h2>Остался один шаг</h2><p>Заполните контакты — заказ будет подготовлен для подтверждения.</p></div>
+      <form class="order" id="orderForm">
+        <div class="order-grid">
+          <div class="field"><label for="name">Ваше имя</label><input id="name" name="name" placeholder="Как к вам обращаться" required autocomplete="name"></div>
+          <div class="field"><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" placeholder="+373 ..." required autocomplete="tel"></div>
+          <div class="field"><label for="email">Email (необязательно)</label><input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email"></div>
+          <div class="field"><label for="recipient">Имя получателя (необязательно)</label><input id="recipient" name="recipient" placeholder="Кому сертификат"></div>
+        </div>
+        <div style="margin-top:18px;font-size:12px;font-weight:650">Как хотите получить сертификат?</div>
+        <div class="delivery">
+          <label><input type="radio" name="delivery" value="Электронный" checked> Электронный</label>
+          <label><input type="radio" name="delivery" value="Печатный, заберу в салоне"> Печатный — заберу в салоне</label>
+        </div>
+        <div class="summary"><span>Ваш сертификат</span><strong id="total">1 000 MDL</strong></div>
+        <button class="btn" type="submit">Заказать сертификат <span>→</span></button>
+        <p class="fine">Нажимая кнопку, вы соглашаетесь на обработку данных для связи по заказу.</p>
+        <div class="notice" id="notice" role="status"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="wrap footer"><span>© <span id="year"></span> THAI MASSAGE. Все права защищены.</span><span>Кишинёв · <a href="tel:+37300000000">+373 XX XXX XXX</a></span></footer>
+
+  <script>
+    /*
+      ПЕРЕД ПУБЛИКАЦИЕЙ ЗАМЕНИТЕ:
+      1) BRAND / телефон / адрес в HTML.
+      2) WHATSAPP_NUMBER — номер WhatsApp в международном формате, только цифры.
+      3) PAYMENT_URL — ссылка платёжного шлюза, если он подключён.
+      Сейчас кнопка создаёт сообщение с заказом в WhatsApp; деньги автоматически не списываются.
+    */
+    const WHATSAPP_NUMBER = "37300000000"; // ЗАМЕНИТЕ НА РЕАЛЬНЫЙ НОМЕР
+    const PAYMENT_URL = ""; // ВСТАВЬТЕ ССЫЛКУ ОПЛАТЫ ПОСЛЕ ПОДКЛЮЧЕНИЯ ПРОВАЙДЕРА
+    let selectedAmount = 1000;
+    const cards = [...document.querySelectorAll(".gift-card")];
+    const custom = document.getElementById("customAmount");
+    const total = document.getElementById("total");
+    const voucherValue = document.getElementById("voucherValue");
+    const money = n => new Intl.NumberFormat("ru-RU").format(n) + " MDL";
+
+    function setAmount(value){
+      selectedAmount = Math.max(100, Math.min(10000, Math.round(Number(value)||1000)));
+      total.textContent = money(selectedAmount);
+      voucherValue.textContent = money(selectedAmount);
+      cards.forEach(card => card.classList.toggle("selected", Number(card.dataset.amount)===selectedAmount));
+    }
+    cards.forEach(card => card.addEventListener("click",()=>{
+      custom.value = "";
+      setAmount(card.dataset.amount);
+    }));
+    custom.addEventListener("input",()=>{
+      if(custom.value) {
+        cards.forEach(card=>card.classList.remove("selected"));
+        setAmount(custom.value);
+      }
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("orderForm").addEventListener("submit", event=>{
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const name = String(form.get("name")||"").trim();
+      const phone = String(form.get("phone")||"").trim();
+      const email = String(form.get("email")||"").trim();
+      const recipient = String(form.get("recipient")||"").trim();
+      const delivery = String(form.get("delivery")||"Электронный");
+      const message = [
+        "Здравствуйте! Хочу заказать подарочный сертификат.",
+        "Сумма: "+money(selectedAmount),
+        "Имя: "+name,
+        "Телефон: "+phone,
+        email ? "Email: "+email : "",
+        recipient ? "Получатель: "+recipient : "",
+        "Формат: "+delivery
+      ].filter(Boolean).join("\n");
+      const notice = document.getElementById("notice");
+      if(PAYMENT_URL){
+        // Для индивидуальной оплаты нужна платёжная ссылка с передачей суммы/заказа от сервера.
+        window.location.href = PAYMENT_URL;
+      } else if(WHATSAPP_NUMBER && !WHATSAPP_NUMBER.includes("00000000")){
+        window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener");
+        notice.style.display="block";
+        notice.textContent="Заказ подготовлен. Отправьте сообщение в WhatsApp, чтобы подтвердить детали и получить ссылку на оплату.";
+      } else {
+        notice.style.display="block";
+        notice.textContent="Демо-режим: добавьте реальный номер WhatsApp в настройках файла, чтобы принимать заказы.";
+      }
+    });
+  </script>
+</body>
+</html>
